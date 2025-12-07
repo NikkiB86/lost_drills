@@ -23,6 +23,10 @@
 #   Call:    first_element([1, 2, 3])
 #   Returns: 1
 
+def first_element(v):
+
+    return  (v[0])
+
 
 
 # Method name: second_element
@@ -32,7 +36,8 @@
 #   Call:    second_element([1, 2, 3])
 #   Returns: 2
 
-
+def second_element(v):
+    return v[1]
 
 # Method name: last_element
 # Purpose: returns the last element of the given list
@@ -40,7 +45,8 @@
 # Example:
 #   Call:    last_element([1, 2, 3])
 #   Returns: 3
-
+def last_element(v):
+    return v[-1]
 
 
 # Method name: first_two_elements
@@ -50,6 +56,9 @@
 #   Call:    first_two_elements([1, 2, 3])
 #   Returns: [1, 2]
 
+def first_two_elements(v):
+    
+    return v[:2]
 
 
 # Method name: first_three_elements
@@ -59,6 +68,9 @@
 #   Call:    first_three_elements([1, 2, 3, 4])
 #   Returns: [1, 2, 3]
 
+def first_three_elements(v):
+    
+    return v[:3]
 
 
 # Method name: total
@@ -68,7 +80,9 @@
 #   Call:    total([1, 2, 3])
 #   Returns: 6
 
-
+def total(v):
+    
+    return sum(v)
 
 # Method name: lowest_number
 # Purpose: returns the lowest number in the given list
@@ -77,6 +91,9 @@
 #   Call:    lowest_number([4, 2, 6])
 #   Returns: 2
 
+def lowest_number(v):
+    
+    return min(v)
 
 
 # Method name: highest_number
@@ -86,7 +103,9 @@
 #   Call:    highest_number([4, 6, 2])
 #   Returns: 6
 
-
+def highest_number(v):
+    
+    return max(v)
 
 # Method name: the_beatles
 # Purpose: returns the list ['john', 'paul', 'george', 'ringo']
@@ -95,7 +114,11 @@
 #   Call:    the_beatles()
 #   Returns: ['john', 'paul', 'george', 'ringo']
 
+def the_beatles():
+   
+   lst = ['john', 'paul', 'george', 'ringo']
 
+   return lst
 
 # Method name: i_joined_the_beatles
 # Purpose: adds the given name to the list ['john', 'paul', 'george', 'ringo']
@@ -103,7 +126,11 @@
 # Example:
 #   Call:    i_joined_the_beatles('yoko')
 #   Returns: ['john', 'paul', 'george', 'ringo', 'yoko']
-
+def i_joined_the_beatles(extra):
+    lst = ['john', 'paul', 'george', 'ringo']
+    lst.append(extra)
+    return lst
+    
 
 
 # Method name: we_joined_the_beatles
@@ -113,7 +140,10 @@
 #   Call:    we_joined_the_beatles(['yoko', 'stuart'])
 #   Returns: ['john', 'paul', 'george', 'ringo', 'yoko', 'stuart']
 
-
+def we_joined_the_beatles(join):
+    lst = ['john', 'paul', 'george', 'ringo']
+    
+    return lst + join
 
 # Method name: remove_nones_from_list
 # Purpose: removes all the None values from the given list
@@ -121,7 +151,10 @@
 # Example:
 #   Call:    remove_nones_from_list([1, None, 2, None, 3])
 #   Returns: [1, 2, 3]
+def remove_nones_from_list(full_list):
+    return [ v for v in full_list if v is not None]
 
+    
 
 
 # Method name: double_list
@@ -131,7 +164,8 @@
 #   Call:    double_list([1, 2, 3])
 #   Returns: [1, 2, 3, 1, 2, 3]
 
-
+def double_list(list):
+    return list + list
 
 # Method name: unique_elements
 # Purpose: returns a list with all the unique elements of the given list
@@ -140,7 +174,8 @@
 #   Call:    unique_elements([1, 2, 1, 3, 2, 3])
 #   Returns: [1, 2, 3]
 
-
+def unique_elements(num):
+    return list(set(num))
 
 # Method name: add_to_list
 # Purpose: adds the given element to the given list
@@ -148,7 +183,9 @@
 # Example:
 #   Call:    add_to_list(["a", "b", "c"], "d")
 #   Returns: ["a", "b", "c", "d"]
-
+def add_to_list(lst, item):
+    lst.append(item)
+    return lst
 
 
 # == DICTIONARY EXERCISES ==
@@ -158,9 +195,11 @@
 # Arguments: one dictionary
 # Note: {"vocalist": "miss piggy", "lead_guitar": "scooter"}
 # Example:
-#   Call:    new_band_member({"bass": "flea"})
+#   Call:    new_band_member({"{bass": "flea"})
 #   Returns: {"vocalist": "miss piggy", "lead_guitar": "scooter", "bass": "flea"}
-
+def new_band_member(dict):
+    vocalist = {"vocalist": "miss piggy", "lead_guitar": "scooter"}
+    return vocalist | dict
 
 
 # Method name: all_values
@@ -170,16 +209,19 @@
 #   Call:    all_values({"a": 1, "b": 2, "c": 3})
 #   Returns: [1, 2, 3]
 
-
+def all_values(dict):
+    return list(dict.values())
 
 # Method name: all_keys
 # Purpose: returns a list of all the keys in the given dictionary
 # Arguments: one dictionary
 # Example:
+
 #   Call:    all_keys({"a": 1, "b": 2, "c": 3})
 #   Returns: ["a", "b", "c"]
 
-
+def all_keys(dict):
+    return list(dict.keys())
 
 # Method name: remove_nones_from_dictionary
 # Purpose: removes all pairs from a given dictionary where the value is None
@@ -188,7 +230,8 @@
 #   Call:    remove_nones_from_dictionary({"a": 1, "b": None, "c": 3})
 #   Returns: {"a": 1, "c": 3}
 
-
+def remove_nones_from_dictionary(dict):
+    return{k: v for k, v in dict.items() if v is not None}
 
 
 # Method name: touch_in
@@ -198,3 +241,6 @@
 #   Call:    touch_in('Aldgate East', '2022/01/30 17:12')
 #   Returns: {'entrypoint': 'Aldgate East', 'time': '2022/01/30 17:12'}
 
+def touch_in(tube, time):
+
+    return {"entrypoint":tube, "time":time}
